@@ -14,7 +14,7 @@ import {
   customProvider,
   generateCustomEnvKey,
 } from '@qwen-code/qwen-code-core/providers/presets/custom-provider.js';
-import type { SettingScope, type LoadedSettings } from './settings.js';
+import type { SettingScope, LoadedSettings } from './settings.js';
 import { addDiscoveredCustomProviderModels } from './custom-provider-model-refresh.js';
 
 vi.mock('@qwen-code/qwen-code-core/providers/model-discovery.js', () => ({

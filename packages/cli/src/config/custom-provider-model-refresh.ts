@@ -6,11 +6,11 @@
 
 import type {
   AuthType,
-  createDebugLogger,
-  type Config,
-  type ModelProvidersConfig,
-  type ProviderModelConfig,
+  Config,
+  ModelProvidersConfig,
+  ProviderModelConfig,
 } from '@qwen-code/qwen-code-core';
+import { createDebugLogger } from '@qwen-code/qwen-code-core/utils/debugLogger.js';
 import { buildInstallPlan } from '@qwen-code/qwen-code-core/providers/provider-config.js';
 import { tryResolveModelProtocol } from '@qwen-code/qwen-code-core/models/modelRegistry.js';
 import {
