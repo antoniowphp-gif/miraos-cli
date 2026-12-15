@@ -44,8 +44,14 @@ jobs:
       - name: Enable corepack
         run: corepack enable
 
+      # packages/vscode-ide-companion is broken in this checkout (its
+      # authNotificationHandler.ts imports a core module that does not exist),
+      # so the default prepare-during-install path fails. The explicit build
+      # steps below are --cli-only and do not need it.
       - name: Install dependencies
         run: corepack pnpm install --frozen-lockfile
+        env:
+          QWEN_SKIP_PREPARE: '1'
 
       # --cli-only builds packages/cli and its dependency closure. The full
       # build also compiles packages/vscode-ide-companion, whose source imports
