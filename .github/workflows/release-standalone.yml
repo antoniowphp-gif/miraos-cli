@@ -29,11 +29,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # No package-lock.json at the root, so `cache: 'npm'` cannot resolve a
+      # lockfile and fails setup-node on every runner. The pnpm store is cached
+      # separately, keyed on pnpm-lock.yaml.
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
+          package-manager-cache: false
+
+      - name: Cache pnpm store
+        uses: ./.github/actions/pnpm-store-cache
 
       - name: Enable corepack
         run: corepack enable
