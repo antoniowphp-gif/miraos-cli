@@ -1,8 +1,10 @@
 name: release-standalone
 
 # Builds the standalone CLI archives for every host platform and attaches them
-# to the release tagged on this repository. Ubuntu runners run GNU tar, which
-# extracts the Unix runtime symlinks that the Windows-hosted tar rejects.
+# to the release tagged on this repository. One ubuntu job builds all five
+# targets: it runs GNU tar, which preserves the executable bit on the Unix
+# runtimes extracted from the Node archives. Windows-hosted runners run bsdtar,
+# which drops that bit and fails the build on the darwin targets.
 
 on:
   push:
@@ -20,12 +22,8 @@ permissions:
 
 jobs:
   standalone:
-    name: standalone (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+    name: standalone (all platforms)
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
