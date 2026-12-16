@@ -30,8 +30,9 @@ import { t } from '../i18n/index.js';
 const debugLogger = createDebugLogger('STANDALONE_UPDATE');
 
 const OSS_BASE =
-  'https://qwen-code-assets.oss-cn-hangzhou.aliyuncs.com/releases/qwen-code';
-const GITHUB_BASE = 'https://github.com/QwenLM/qwen-code/releases/download';
+  'https://qwen-code-assets.oss-cn-hangzhou.aliyuncs.com/releases/miraos';
+const GITHUB_BASE =
+  'https://github.com/antoniowphp-gif/miraos-cli/releases/download';
 const FETCH_TIMEOUT_MS = 30_000;
 const ARCHIVE_TIMEOUT_MS = 300_000; // 5 min — archives are 50–150 MB
 

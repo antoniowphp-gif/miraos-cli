@@ -1079,9 +1079,9 @@ function writeShims(packageRoot, runtime) {
   const unixShim = `#!/usr/bin/env sh
 set -e
 ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
-${unixRendererDefault}QWEN_CODE_LAUNCHER_PATH="$ROOT/bin/qwen" exec "${unixRuntime}" "$ROOT/lib/cli-entry.js" "$@"
+${unixRendererDefault}QWEN_CODE_LAUNCHER_PATH="$ROOT/bin/miraos" exec "${unixRuntime}" "$ROOT/lib/cli-entry.js" "$@"
 `;
-  const unixShimPath = path.join(binDir, 'qwen');
+  const unixShimPath = path.join(binDir, 'miraos');
   fs.writeFileSync(unixShimPath, unixShim);
   fs.chmodSync(unixShimPath, 0o755);
 
@@ -1094,11 +1094,11 @@ ${unixRendererDefault}QWEN_CODE_LAUNCHER_PATH="$ROOT/bin/qwen" exec "${unixRunti
   const windowsShim = `@echo off
 setlocal
 set "ROOT=%~dp0.."
-${windowsRendererDefault}set "QWEN_CODE_LAUNCHER_PATH=%ROOT%\\bin\\qwen.cmd"
+${windowsRendererDefault}set "QWEN_CODE_LAUNCHER_PATH=%ROOT%\\bin\\miraos.cmd"
 "${windowsRuntime}" "%ROOT%\\lib\\cli-entry.js" %*
 exit /b %ERRORLEVEL%
 `;
-  fs.writeFileSync(path.join(binDir, 'qwen.cmd'), windowsShim);
+  fs.writeFileSync(path.join(binDir, 'miraos.cmd'), windowsShim);
 }
 
 function writeManifest(packageRoot, manifest) {

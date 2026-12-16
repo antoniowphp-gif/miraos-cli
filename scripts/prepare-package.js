@@ -366,7 +366,7 @@ function writeDistPackageJson(rootDir, distDir, npmDistribution) {
     type: 'module',
     main: 'cli.js',
     bin: {
-      qwen: 'cli-entry.js',
+      miraos: 'cli-entry.js',
     },
     files: [
       'cli-entry.js',

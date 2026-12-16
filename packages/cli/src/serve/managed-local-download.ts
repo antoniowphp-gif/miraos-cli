@@ -101,8 +101,8 @@ export async function installManagedLocalRuntime(
     const tag = encodeURIComponent(`v${version}`);
     const name = `qwen-managed-agent-server-${version}.jar`;
     const sources = [
-      `https://qwen-code-assets.oss-cn-hangzhou.aliyuncs.com/releases/qwen-code/${tag}`,
-      `https://github.com/QwenLM/qwen-code/releases/download/${tag}`,
+      `https://qwen-code-assets.oss-cn-hangzhou.aliyuncs.com/releases/miraos/${tag}`,
+      `https://github.com/antoniowphp-gif/miraos-cli/releases/download/${tag}`,
     ];
     const errors: string[] = [];
     for (const source of sources) {
